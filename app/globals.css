@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #f8f6f0;
+  --app-fg: #1f2937;
+  --panel-bg: #fffef9;
+  --panel-border: #d7d2c7;
+  --accent: #d97706;
+  --font-sans:
+    "Avenir Next", "Nunito Sans", "Segoe UI", "Franklin Gothic Medium", "Trebuchet MS",
+    sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "IBM Plex Mono", "Menlo", monospace;
+}
+
+.dark {
+  --app-bg: #12151d;
+  --app-fg: #f1f5f9;
+  --panel-bg: #1a1f2d;
+  --panel-border: #2e3446;
+  --accent: #f59e0b;
+}
+
+@theme inline {
+  --color-background: var(--app-bg);
+  --color-foreground: var(--app-fg);
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: var(--font-sans), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d2c7b3;
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #4a5266;
+}
+
+.reader-content {
+  line-height: 1.72;
+  color: #2f3640;
+}
+
+.dark .reader-content {
+  color: #d2d8e1;
+}
+
+.reader-content h1,
+.reader-content h2,
+.reader-content h3,
+.reader-content h4,
+.reader-content h5,
+.reader-content h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.7rem;
+  line-height: 1.32;
+  color: #161a20;
+}
+
+.dark .reader-content h1,
+.dark .reader-content h2,
+.dark .reader-content h3,
+.dark .reader-content h4,
+.dark .reader-content h5,
+.dark .reader-content h6 {
+  color: #f8fafc;
+}
+
+.reader-content h1 {
+  font-size: 2rem;
+}
+
+.reader-content h2 {
+  font-size: 1.6rem;
+}
+
+.reader-content h3 {
+  font-size: 1.35rem;
+}
+
+.reader-content p,
+.reader-content ul,
+.reader-content ol,
+.reader-content blockquote,
+.reader-content pre,
+.reader-content table {
+  margin: 0.9rem 0;
+}
+
+.reader-content ul,
+.reader-content ol {
+  padding-left: 1.4rem;
+}
+
+.reader-content blockquote {
+  border-left: 3px solid #d8c8ab;
+  padding-left: 0.9rem;
+  color: #575249;
+}
+
+.dark .reader-content blockquote {
+  border-left-color: #636d88;
+  color: #aab2c0;
+}
+
+.reader-content a {
+  color: #0f5ea9;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.dark .reader-content a {
+  color: #7cb4ff;
+}
+
+.reader-content code {
+  border-radius: 4px;
+  background: #f2eee4;
+  padding: 0.05rem 0.24rem;
+  font-family: var(--font-mono), monospace;
+}
+
+.dark .reader-content code {
+  background: #2a3142;
+}
+
+.reader-content pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e7e2d6;
+  background: #fcfbf8;
+  padding: 0.75rem;
+}
+
+.dark .reader-content pre {
+  border-color: #374156;
+  background: #1d2331;
+}
+
+.react-pdf__Page__textContent {
+  z-index: 10;
+}
+
+.ProseMirror {
+  min-height: 112px;
+}
+
+.ProseMirror p {
+  margin: 0.35rem 0;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.1rem;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #9aa0ad;
+  float: left;
+  pointer-events: none;
+  height: 0;
+}
